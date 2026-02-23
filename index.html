@@ -662,6 +662,67 @@
     .yt-embed-grid { grid-template-columns: 1fr; }
     .yt-channel-info { flex-direction: column; text-align: center; }
   }
+
+  /* Sosmed Grid */
+  .sosmed-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    margin-top: 1rem;
+  }
+  .sosmed-card {
+    display: flex;
+    gap: 20px;
+    padding: 30px;
+    border: 1px solid rgba(201,162,39,0.15);
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+  }
+  .sosmed-card::before {
+    content: '';
+    position: absolute; left: 0; top: 0; bottom: 0; width: 4px;
+  }
+  .fb-card::before { background: linear-gradient(180deg, #1877F2, #0d5dbf); }
+  .blog-card::before { background: linear-gradient(180deg, #FF6B35, #c9a227); }
+  .fb-card { background: linear-gradient(135deg, rgba(24,119,242,0.08), rgba(13,26,18,0.8)); }
+  .blog-card { background: linear-gradient(135deg, rgba(255,107,53,0.08), rgba(13,26,18,0.8)); }
+  .sosmed-card:hover { transform: translateY(-5px); border-color: rgba(201,162,39,0.4); }
+  .sosmed-icon-wrap {
+    width: 65px; height: 65px; border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+  }
+  .fb-icon { background: linear-gradient(135deg, #1877F2, #0d5dbf); }
+  .blog-icon { background: linear-gradient(135deg, #FF6B35, #e55a28); }
+  .sosmed-content h4 {
+    font-family: 'Cinzel', serif; font-size: 1.1rem; font-weight: 700;
+    color: var(--putih); margin-bottom: 0.2rem;
+  }
+  .sosmed-handle {
+    font-family: 'Cinzel', serif; font-size: 0.65rem;
+    color: var(--emas); letter-spacing: 0.1em;
+    margin-bottom: 0.8rem !important;
+  }
+  .sosmed-desc {
+    font-size: 0.9rem; color: rgba(245,240,232,0.65);
+    line-height: 1.7; margin-bottom: 1.2rem !important;
+  }
+  .sosmed-btn {
+    display: inline-block; font-family: 'Cinzel', serif;
+    font-size: 0.7rem; font-weight: 700; letter-spacing: 0.1em;
+    text-transform: uppercase; padding: 10px 20px;
+    text-decoration: none; transition: all 0.3s;
+    clip-path: polygon(8px 0%, 100% 0%, calc(100% - 8px) 100%, 0% 100%);
+  }
+  .fb-btn { background: linear-gradient(135deg,#1877F2,#0d5dbf); color: #fff; }
+  .fb-btn:hover { box-shadow: 0 5px 20px rgba(24,119,242,0.5); transform: translateY(-2px); }
+  .blog-btn { background: linear-gradient(135deg,#FF6B35,#e55a28); color: #fff; }
+  .blog-btn:hover { box-shadow: 0 5px 20px rgba(255,107,53,0.5); transform: translateY(-2px); }
+
+  @media (max-width: 768px) {
+    .sosmed-grid { grid-template-columns: 1fr; }
+    .sosmed-card { flex-direction: column; align-items: flex-start; }
+  }
 </style>
 </head>
 <body>
@@ -698,7 +759,7 @@
   <a href="#kegiatan" onclick="closeMenu()">Kegiatan</a>
   <a href="#struktur" onclick="closeMenu()">Struktur Organisasi</a>
   <a href="#galeri" onclick="closeMenu()">Galeri</a>
-  <a href="#youtube" onclick="closeMenu()">YouTube</a>
+  <a href="#youtube" onclick="closeMenu()">YouTube & Sosmed</a>
   <a href="#kontak" onclick="closeMenu()">Kontak</a>
 </div>
 
@@ -1080,6 +1141,93 @@
   </div>
 </section>
 
+    <!-- YouTube Channel 2 -->
+    <div class="yt-channel-card reveal" style="margin-top:2rem;background:linear-gradient(135deg,rgba(255,0,0,0.06),rgba(26,74,46,0.25));">
+      <div class="yt-channel-info">
+        <div class="yt-logo">
+          <svg viewBox="0 0 90 63" width="60" fill="#FF0000"><path d="M88.1 9.7C87 5.7 84 2.6 80 1.5 73 0 45 0 45 0S17 0 10 1.5C6 2.6 3 5.7 1.9 9.7 0 16.9 0 31.5 0 31.5s0 14.6 1.9 21.8C3 57.3 6 60.4 10 61.5 17 63 45 63 45 63s28 0 35-1.5c4-1.1 7-4.2 8.1-8.2C90 46.1 90 31.5 90 31.5S90 16.9 88.1 9.7z"/><polygon points="36,45 59,31.5 36,18" fill="white"/></svg>
+        </div>
+        <div class="yt-channel-text">
+          <h3>PWI LS Kota Batik</h3>
+          <p>Channel YouTube resmi PWI Laskar Sabilillah Kota Pekalongan — menampilkan video kegiatan, dakwah, dan perjuangan organisasi di Kota Batik.</p>
+          <a href="https://www.youtube.com/@pwilskotabatik" target="_blank" class="yt-subscribe-btn">
+            <svg viewBox="0 0 90 63" width="20" fill="#fff" style="flex-shrink:0;"><path d="M88.1 9.7C87 5.7 84 2.6 80 1.5 73 0 45 0 45 0S17 0 10 1.5C6 2.6 3 5.7 1.9 9.7 0 16.9 0 31.5 0 31.5s0 14.6 1.9 21.8C3 57.3 6 60.4 10 61.5 17 63 45 63 45 63s28 0 35-1.5c4-1.1 7-4.2 8.1-8.2C90 46.1 90 31.5 90 31.5S90 16.9 88.1 9.7z"/><polygon points="36,45 59,31.5 36,18" fill="red"/></svg>
+            Subscribe Channel
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Embed YouTube 2 -->
+    <div class="yt-embed-grid reveal" style="margin-top:1.5rem;">
+      <div class="yt-main-embed">
+        <div class="yt-embed-wrap">
+          <iframe
+            src="https://www.youtube.com/embed?listType=user_uploads&list=pwilskotabatik&rel=0&modestbranding=1"
+            title="Channel PWI LS Kota Batik"
+            frameborder="0"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            allowfullscreen loading="lazy">
+          </iframe>
+        </div>
+      </div>
+      <div class="yt-side-links">
+        <h4>PWI LS Kota Batik</h4>
+        <p>Saksikan berbagai video kegiatan, dokumentasi perjuangan, dan konten islami dari channel resmi organisasi.</p>
+        <a href="https://www.youtube.com/@pwilskotabatik" target="_blank" class="yt-visit-btn">▶ Lihat Semua Video</a>
+        <a href="https://www.youtube.com/@pwilskotabatik?sub_confirmation=1" target="_blank" class="yt-visit-btn" style="background:transparent;border:1px solid rgba(255,0,0,0.5);color:#ff4444;margin-top:0.8rem;">🔔 Subscribe & Notifikasi</a>
+        <div class="yt-share-info">
+          <span>📢</span>
+          <p>Dukung dakwah kami dengan Subscribe, Like, dan Share setiap video!</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- DIVIDER -->
+    <div style="width:100%;height:1px;background:linear-gradient(90deg,transparent,var(--emas),transparent);margin:3rem 0;"></div>
+
+    <!-- SOSIAL MEDIA LAINNYA -->
+    <div class="section-header reveal" style="margin-bottom:2rem;">
+      <span class="section-tag">Ikuti Kami</span>
+      <h3 style="font-family:'Cinzel',serif;font-size:1.8rem;font-weight:900;color:var(--putih);">Media Sosial & Blog</h3>
+      <div style="width:60px;height:3px;background:linear-gradient(90deg,var(--emas),var(--emas-muda));margin:1rem auto 0;"></div>
+    </div>
+
+    <div class="sosmed-grid reveal">
+
+      <!-- FACEBOOK GROUP -->
+      <div class="sosmed-card fb-card">
+        <div class="sosmed-icon-wrap fb-icon">
+          <svg viewBox="0 0 24 24" width="36" fill="#fff"><path d="M24 12.073C24 5.405 18.627 0 12 0S0 5.405 0 12.073C0 18.1 4.388 23.094 10.125 24v-8.437H7.078v-3.49h3.047V9.41c0-3.025 1.792-4.697 4.533-4.697 1.312 0 2.686.235 2.686.235v2.97h-1.514c-1.491 0-1.956.93-1.956 1.886v2.273h3.328l-.532 3.49h-2.796V24C19.612 23.094 24 18.1 24 12.073z"/></svg>
+        </div>
+        <div class="sosmed-content">
+          <h4>Facebook Group</h4>
+          <p class="sosmed-handle">PWI Laskar Sabilillah</p>
+          <p class="sosmed-desc">Bergabunglah di grup Facebook resmi kami untuk mendapatkan info terbaru, diskusi, dan berbagi pengalaman bersama anggota se-Kota Pekalongan.</p>
+          <a href="https://www.facebook.com/groups/1416185529446443/" target="_blank" class="sosmed-btn fb-btn">
+            👥 Bergabung ke Grup
+          </a>
+        </div>
+      </div>
+
+      <!-- BLOG -->
+      <div class="sosmed-card blog-card">
+        <div class="sosmed-icon-wrap blog-icon">
+          <svg viewBox="0 0 24 24" width="36" fill="#fff"><path d="M19.199 24C19.199 13.467 10.533 4.8 0 4.8V0c13.165 0 24 10.835 24 24h-4.801zM3.291 17.415c1.814 0 3.293 1.479 3.293 3.295 0 1.813-1.485 3.29-3.301 3.29C1.47 24 0 22.526 0 20.71s1.475-3.294 3.291-3.295zM15.909 24h-4.665c0-6.169-5.075-11.245-11.244-11.245V8.09c8.727 0 15.909 7.184 15.909 15.91z"/></svg>
+        </div>
+        <div class="sosmed-content">
+          <h4>Blog Organisasi</h4>
+          <p class="sosmed-handle">mbahtoyiib.blogspot.com</p>
+          <p class="sosmed-desc">Baca artikel, tulisan dakwah, berita kegiatan, dan catatan perjuangan organisasi kami dalam blog resmi yang dikelola anggota PWI.</p>
+          <a href="https://mbahtoyiib.blogspot.com/" target="_blank" class="sosmed-btn blog-btn">
+            📝 Baca Blog
+          </a>
+        </div>
+      </div>
+
+    </div>
+
+
 <!-- KONTAK -->
 <section id="kontak">
   <div class="container">
@@ -1093,7 +1241,7 @@
         <p>Kami terbuka untuk semua umat Islam yang ingin berpartisipasi dalam perjuangan menegakkan nilai-nilai Islam dan mengabdi kepada masyarakat Kota Pekalongan.</p>
         <div class="kontak-item"><div class="kontak-icon">📍</div><div class="kontak-detail"><span class="label">Alamat Sekretariat</span><span class="value">Jl. Ky Warmidi Gg. Ky Mutashil No.3 Sapuro, Pekalongan Barat, Kota Pekalongan, Jawa Tengah</span></div></div>
         <div class="kontak-item"><div class="kontak-icon">📞</div><div class="kontak-detail"><span class="label">Nomor Telepon</span><span class="value">+62 858-4274-2728 / +62 856-9430-5425</span></div></div>
-        <div class="kontak-item"><div class="kontak-icon">📧</div><div class="kontak-detail"><span class="label">Email Organisasi</span><span class="value">info@pwi-lsk-pekalongan.or.id</span></div></div>
+        <div class="kontak-item"><div class="kontak-icon">📧</div><div class="kontak-detail"><span class="label">Email Organisasi</span><span class="value"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="4d24232b220d3d3a2460213e26603d28262c2122232a2c2363223f632429">[email&#160;protected]</a></span></div></div>
         <div class="kontak-item">
           <div class="kontak-icon">💬</div>
           <div class="kontak-detail">
@@ -1140,10 +1288,11 @@
       </div>
       <p class="footer-desc">Organisasi Islam yang berdiri di atas semangat perjuangan Walisongo untuk mewujudkan masyarakat Pekalongan yang berakhlak mulia dan berdaya.</p>
       <div class="social-links">
-        <a href="#" class="social-link" title="Facebook">f</a>
-        <a href="#" class="social-link" title="Instagram">📷</a>
-        <a href="#" class="social-link" title="YouTube">▶</a>
-        <a href="#" class="social-link" title="WhatsApp">💬</a>
+        <a href="https://www.facebook.com/groups/1416185529446443/" target="_blank" class="social-link" title="Facebook">f</a>
+        <a href="https://www.youtube.com/@maizunshufa" target="_blank" class="social-link" title="YouTube Maizun">▶</a>
+        <a href="https://www.youtube.com/@pwilskotabatik" target="_blank" class="social-link" title="YouTube PWI LS">▶</a>
+        <a href="https://mbahtoyiib.blogspot.com/" target="_blank" class="social-link" title="Blog">📝</a>
+        <a href="https://wa.me/6285842742728" target="_blank" class="social-link" title="WhatsApp">💬</a>
       </div>
     </div>
     <div class="footer-col"><h4>Navigasi</h4><ul><li><a href="#hero">Beranda</a></li><li><a href="#tentang">Tentang Kami</a></li><li><a href="#visimisi">Visi &amp; Misi</a></li><li><a href="#program">Program Kerja</a></li><li><a href="#kegiatan">Kegiatan</a></li><li><a href="#galeri">Galeri</a></li></ul></div>
@@ -1156,7 +1305,7 @@
   </div>
 </footer>
 
-<script>
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
   // Lightbox
   function openLightbox(src, cap) {
     document.getElementById('lb-img').src = src;
@@ -1209,6 +1358,5 @@
 </style>
 <a href="https://wa.me/6285842742728?text=Assalamu'alaikum%2C+saya+ingin+mengetahui+lebih+lanjut+tentang+PWI+Laskar+Sabilillah+Kota+Pekalongan" target="_blank" id="wa-float">💬</a>
 <span id="wa-label">Hubungi via WhatsApp</span>
-
 </body>
 </html>
